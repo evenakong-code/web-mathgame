@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Matematika Anak</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <audio id="sound-correct" src="assets/correct.mp3" preload="auto"></audio>
+    <audio id="sound-wrong" src="assets/wrong.mp3" preload="auto"></audio>
+
+    <div class="floating-shapes" id="floating-shapes"></div>
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="game-container">
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span>
+      </div>
+
+      <div id="home-view" class="view active">
+        <h1 class="title">🎯 Math Adventure Game</h1>
+        <p class="subtitle">Pilih operasi hitung yang ingin kamu uji!</p>
+
+        <div class="operation-selector-cards">
+            <div class="op-card op-addition" onclick="showLevelView('addition')" data-op="addition">
+                <div class="op-icon">➕</div>
+                <div class="op-label">Penjumlahan</div>
+            </div>
+            <div class="op-card op-subtraction" onclick="showLevelView('subtraction')" data-op="subtraction">
+                <div class="op-icon">➖</div>
+                <div class="op-label">Pengurangan</div>
+            </div>
+            <div class="op-card op-multiplication" onclick="showLevelView('multiplication')" data-op="multiplication">
+                <div class="op-icon">✖️</div>
+                <div class="op-label">Perkalian</div>
+            </div>
+            <div class="op-card op-division" onclick="showLevelView('division')" data-op="division">
+                <div class="op-icon">➗</div>
+                <div class="op-label">Pembagian</div>
+            </div>
+        </div>
+        </div>
+
+      <div id="level-view" class="view">
+        <button class="back-btn" onclick="showHomeView()">
+          <span class="arrow-icon">◀️</span> Kembali
+        </button>
+        <h2 class="title" id="level-title">Pilih Tingkat Kesulitan</h2>
+        <p class="subtitle" id="level-subtitle">
+          Operasi: <span id="current-op-display"></span>
+        </p>
+
+        <div class="level-selector level-buttons">
+          <button
+            class="level-btn"
+            onclick="startGame('easy')"
+            data-level="easy"
+          >
+            Level 1: MUDAH (Angka Kecil)
+          </button>
+          <button
+            class="level-btn"
+            onclick="startGame('medium')"
+            data-level="medium"
+          >
+            Level 2: SEDANG (Operasi Campur)
+          </button>
+          <button
+            class="level-btn"
+            onclick="startGame('hard')"
+            data-level="hard"
+          >
+            Level 3: SULIT (Angka Besar/Waktu)
+          </button>
+        </div>
+      </div>
+
+      <div id="game-view" class="view">
+        <button class="back-btn" onclick="showLevelView()">
+          <span class="arrow-icon">◀️</span> Ganti Level
+        </button>
+
+        <div class="score-board">
+          <div class="score-item">
+            <div class="score-label">Skor</div>
+            <div class="score-value" id="score">0</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Soal ke-</div>
+            <div class="score-value" id="question-number">1</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Benar</div>
+            <div class="score-value" id="correct-count">0</div>
+          </div>
+        </div>
+
+        <div class="question-area fade-in" id="question-area">
+          <div class="question" id="question-text">?</div>
+
+          <div class="visual-math" id="visual-math">
+            <div class="number-group" id="first-number"></div>
+            <div class="plus-sign">+</div>
+            <div class="number-group" id="second-number"></div>
+            <div class="equals-sign">=</div>
+            <div class="number-group">
+              <span style="font-size: 2rem; color: #4a5568">?</span>
+            </div>
+          </div>
+
+          <div class="answer-buttons" id="answer-buttons">
+            <button class="answer-btn">?</button>
+            <button class="answer-btn">?</button>
+            <button class="answer-btn">?</button>
+            <button class="answer-btn">?</button>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+
+          <button
+            class="next-btn"
+            id="next-btn"
+            onclick="nextQuestion()"
+            disabled
+          >
+            Soal Berikutnya 🎉
+          </button>
+        </div>
+      </div>
+      </div>
+
+    <div class="celebration" id="celebration"></div>
+    <script src="js/script.js"></script>
+
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'98627d9c3235d976',t:'MTc1OTA1NDY0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
